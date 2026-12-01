@@ -820,10 +820,33 @@ public class MainController {
                 }
             }
         }
-        // Replace oldValue (case-insensitive) with newValue in the list. If
-        // the old value isn't found (stale cache or concurrent edit), append
-        // the new value — we still want it in the result, and we shouldn't
-        // accidentally drop other values we don't recognize.
+        return substituteValue(current, oldValue, newValue);
+    }
+
+    /**
+     * Replace one value of a binary attribute with {@code newBytes}, keeping
+     * the attribute's other values. {@code oldHex} is the value as the UI
+     * holds it (hex). Sending only the edited value in the REPLACE would
+     * delete every other value of a multi-valued attribute such as
+     * userPassword.
+     */
+    public void replaceBinaryAttributeValue(String dn, String attribute, String oldHex, byte[] newBytes)
+            throws com.unboundid.ldap.sdk.LDAPException {
+        List<String> hexValues = computeReplacementValues(
+                dn, attribute, oldHex, HexFormat.of().formatHex(newBytes));
+        List<byte[]> values = new ArrayList<>(hexValues.size());
+        for (String hex : hexValues) values.add(hexToBytes(hex));
+        ldapService.modifyBinaryAttribute(dn, attribute,
+                LDAPService.LDAPModifyOperation.REPLACE, values);
+    }
+
+    /**
+     * Replace oldValue (case-insensitive) with newValue in the list. If the
+     * old value isn't found (stale cache or concurrent edit), append the new
+     * value — we still want it in the result, and we shouldn't accidentally
+     * drop other values we don't recognize.
+     */
+    static List<String> substituteValue(List<String> current, String oldValue, String newValue) {
         List<String> result = new ArrayList<>(current.size());
         boolean replaced = false;
         for (String v : current) {

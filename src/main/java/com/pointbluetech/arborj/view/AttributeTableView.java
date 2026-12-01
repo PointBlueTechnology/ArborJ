@@ -325,9 +325,7 @@ public class AttributeTableView {
                     String dn = controller.selectedDNProperty().get();
                     if (dn != null) {
                         try {
-                            controller.getLdapService().modifyBinaryAttribute(dn, row.name(),
-                                    com.pointbluetech.arborj.service.LDAPService.LDAPModifyOperation.REPLACE,
-                                    java.util.List.of(newData));
+                            controller.replaceBinaryAttributeValue(dn, row.name(), row.value(), newData);
                             controller.loadAttributes(dn);
                         } catch (Exception ex) {
                             new Alert(Alert.AlertType.ERROR,
@@ -758,9 +756,7 @@ public class AttributeTableView {
                                 String dn = ctrl.selectedDNProperty().get();
                                 if (dn != null) {
                                     try {
-                                        ctrl.getLdapService().modifyBinaryAttribute(dn, item.name(),
-                                                com.pointbluetech.arborj.service.LDAPService.LDAPModifyOperation.REPLACE,
-                                                java.util.List.of(newData));
+                                        ctrl.replaceBinaryAttributeValue(dn, item.name(), item.value(), newData);
                                         ctrl.loadAttributes(dn);
                                     } catch (Exception ex) {
                                         new Alert(Alert.AlertType.ERROR,

@@ -3,6 +3,8 @@ package com.pointbluetech.arborj.controller;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class MainControllerTest {
@@ -35,5 +37,21 @@ class MainControllerTest {
     void parentOfEmptyOrNull() {
         assertEquals("", MainController.parentDnOf(""));
         assertEquals("", MainController.parentDnOf(null));
+    }
+
+    @Test
+    @DisplayName("substituteValue swaps one value and keeps the others")
+    void substituteKeepsOtherValues() {
+        // Regression: editing one userPassword value in the hex editor sent a
+        // REPLACE with only that value, deleting the attribute's other values.
+        assertEquals(List.of("aa01", "ff", "cc03"),
+                MainController.substituteValue(List.of("aa01", "BB02", "cc03"), "bb02", "ff"));
+    }
+
+    @Test
+    @DisplayName("substituteValue appends when the old value is not in the list")
+    void substituteAppendsWhenOldValueMissing() {
+        assertEquals(List.of("aa01", "ff"),
+                MainController.substituteValue(List.of("aa01"), "bb02", "ff"));
     }
 }
