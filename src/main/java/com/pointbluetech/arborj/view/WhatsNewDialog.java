@@ -71,6 +71,12 @@ public class WhatsNewDialog {
         features.setPadding(new Insets(8, 0, 8, 0));
 
         features.getChildren().addAll(
+                featureItem("Hex Edits Keep the Other Values",
+                        "Editing one value of a multi-valued binary attribute, such as "
+                        + "a second userPassword, replaced the whole attribute with "
+                        + "that one value. The hex editor now saves only your change "
+                        + "and leaves the attribute's other values in place."),
+
                 featureItem("eDirectory Password Policy Check",
                         "Change Password now asks NMAS which Universal Password policy "
                         + "applies to the user, including policies inherited from "
